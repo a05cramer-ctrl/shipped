@@ -367,7 +367,7 @@ $('#addr').innerHTML=[['$SHIPPED',C.CA?`<a href="https://solscan.io/token/${esc(
 
 /* find */
 const idOf=s=>{s=String(s||'').trim();const m=s.match(/(?:apps|itunes)\.apple\.com\/.*?id(\d{6,12})/i)||s.match(/^id?(\d{6,12})$/i);return m?m[1]:null};
-const tickerOf=n=>(String(n||'').normalize('NFKD').replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,10))||'APP';
+const tickerOf=n=>{const c=x=>x.normalize('NFKD').replace(/[^A-Za-z0-9]/g,'').toUpperCase();let t='';for(const w of String(n||'').split(/\s*[:|]\s*|\s+[-\u2013\u2014]\s+/)[0].split(/\s+/)){const k=c(w);if(!k)continue;if(t&&(t+k).length>10)break;t=(t+k).slice(0,10)}return t.length>=2?t:(c(String(n||'')).slice(0,10)||'APP')};
 const stars=r=>r?'★'.repeat(Math.round(r))+'<span style="opacity:.3">'+'★'.repeat(5-Math.round(r))+'</span>':'';
 const icon=(u,cls='')=>u?`<img src="${esc(u)}" alt="" loading="lazy" class="${cls}">`:`<i class="ph ${cls}"></i>`;
 const drop=$('#drop'),q=$('#q');if(innerWidth<520)q.placeholder='Search or paste an App Store link';let qt=null,results=[],ki=-1,cur=null;
@@ -399,7 +399,7 @@ async function load(id,pre){
 function render(a){
  cur=a;$('#sicon').src=a.icon||'data:image/gif;base64,R0lGODlhAQABAAAAACw=';$('#sname').textContent=a.name||'';$('#sdev').textContent=a.developer||'';
  $('#sgen').innerHTML=[a.genre,a.price&&a.price!=='Free'?esc(a.price):a.price?'Free':''].filter(Boolean).map(esc).join(' · ');
- const facts=a._err||a._loading&&!a.ratings?[]:[[ 'Rating',a.rating?a.rating.toFixed(1):'—',stars(a.rating)],['Ratings',a.ratings?fmt(a.ratings):'—',''],['Category',a.genre?esc(a.genre.split(' ')[0]):'—',''],['Ticker','$'+tickerOf(a.name),'']];
+ const facts=a._err||a._loading&&!a.ratings?[]:[[ 'Rating',a.rating?a.rating.toFixed(1):'—',stars(a.rating)],['Ratings',a.ratings?fmt(a.ratings):'—',''],['Category',a.genre?esc(a.genre.split(' ')[0]):'—',''],['Ticker','$'+(a.ticker||tickerOf(a.name)),'']];
  $('#sfacts').innerHTML=facts.map(([k,v,s])=>`<div><small>${k}</small><b>${v}</b>${s?'<i>'+s+'</i>':''}</div>`).join('');$('#sfacts').hidden=!facts.length;
  const taken=a.coin&&a.coin.mint;
  $('#taken').hidden=!taken;$('#sform').hidden=!!taken||a._err||a._loading;
