@@ -6,7 +6,7 @@ All endpoints answer JSON (`Content-Type: application/json; charset=utf-8`) with
 `Access-Control-Allow-Origin: *`. Every answer has `ok: true | false`. Times are **unix seconds**,
 SOL amounts are **numbers in SOL** (not lamports), App Store ids are **strings of 6 to 12 digits**.
 
-Base URL: the site itself (`https://useshipped.fun`). Paths below are relative to it.
+Base URL: the site itself (`https://shippedpad.fun`). Paths below are relative to it.
 
 ---
 
@@ -433,9 +433,9 @@ coin's metadata (`website`). `/api/launch/confirm` and `/api/claim/:action` are 
 ## Coin metadata (IPFS)
 
 ```json
-{ "name": "Daft App", "symbol": "DAFT", "description": "Daft App on SHIPPED. The developer claims this coin's fees: useshipped.fun",
-  "image": "https://ipfs.io/ipfs/<cid of the 512 px app icon>", "showName": true, "createdOn": "https://useshipped.fun",
-  "website": "https://useshipped.fun/a/1065803457", "twitter": "", "telegram": "" }
+{ "name": "Daft App", "symbol": "DAFT", "description": "Daft App on SHIPPED. The developer claims this coin's fees: shippedpad.fun",
+  "image": "https://ipfs.io/ipfs/<cid of the 512 px app icon>", "showName": true, "createdOn": "https://shippedpad.fun",
+  "website": "https://shippedpad.fun/a/1065803457", "twitter": "", "telegram": "" }
 ```
 
 ## Environment variables (Vercel)
@@ -448,6 +448,6 @@ coin's metadata (`website`). `/api/launch/confirm` and `/api/claim/:action` are 
 | `FILEBASE_IPFS_TOKEN` | launch | Filebase IPFS RPC token |
 | `HELIUS_API_KEY` or `RPC_URL` | launch, claim, crank | Solana RPC (default: a public node) |
 | `SHIPPED_MINT` | crank burn step | the $SHIPPED mint; until set the burn wallet keeps its SOL |
-| `SITE_URL` | metadata links | default `https://useshipped.fun` |
+| `SITE_URL` | metadata links | default `https://shippedpad.fun` |
 
 The App Store needs no key. The ops wallet (shown by `/api/crank`) needs at least 0.003 SOL to pay for collects and payouts.

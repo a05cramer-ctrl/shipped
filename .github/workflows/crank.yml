@@ -4,7 +4,7 @@
 # let the burn wallet buy and burn $SHIPPED. Safe to run again at any time.
 # Repo settings -> Secrets and variables -> Actions:
 #   secret   CRON_SECRET   the same value as CRON_SECRET in Vercel
-#   variable SITE_URL      optional: the live site, no trailing slash (default https://useshipped.fun)
+#   variable SITE_URL      optional: the live site, no trailing slash (default https://shippedpad.fun)
 # Until the secret is set the job does nothing and passes.
 name: crank
 on:
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     env:
-      SITE_URL: ${{ vars.SITE_URL || 'https://useshipped.fun' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://shippedpad.fun' }}
       CRON_SECRET: ${{ secrets.CRON_SECRET }}
     steps:
       - name: Collect, split, pay, burn

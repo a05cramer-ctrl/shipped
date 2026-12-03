@@ -130,7 +130,7 @@ function launchDeps(store, { us } = {}) {
       [appId('symbols'), itunesResult(appId('symbols'), { name: '!!' })],
     ]),
   });
-  return { cfg: { siteUrl: 'https://useshipped.fun', seed: SEED }, keys, store, chain, pump: fakePump(chain), appstore, ipfs: fakeIpfs(), clock };
+  return { cfg: { siteUrl: 'https://shippedpad.fun', seed: SEED }, keys, store, chain, pump: fakePump(chain), appstore, ipfs: fakeIpfs(), clock };
 }
 
 test('launch flow: pending reservation, 409 while it can still land, free again after expiry, live on confirm', async () => {

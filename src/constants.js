@@ -21,7 +21,7 @@ export const LAUNCH_PRIORITY_MICROLAMPORTS = 200_000;
 export const IMAGE_MAX_BYTES = 5 * 1024 * 1024;
 export const IPFS_GATEWAY = 'https://ipfs.io/ipfs/';
 export const FILEBASE_ADD_URL = 'https://rpc.filebase.io/api/v0/add?cid-version=1';
-export const DESCRIPTION_SUFFIX = "The developer claims this coin's fees: useshipped.fun";
+export const DESCRIPTION_SUFFIX = "The developer claims this coin's fees: shippedpad.fun";
 
 // ---- fees ------------------------------------------------------------------------------------
 export const APP_BPS = 9_000n; // 90% of every collected fee stays credited to the app's developer
@@ -55,7 +55,7 @@ export const LEDGER_ROWS = 100;
 
 export const PUBLIC_RPC = 'https://solana-rpc.publicnode.com';
 export const JUP_BASE = 'https://lite-api.jup.ag';
-export const DEFAULT_SITE_URL = 'https://useshipped.fun';
+export const DEFAULT_SITE_URL = 'https://shippedpad.fun';
 
 export const CODE_PREFIX = 'SHIPPED-';
 export const CODE_CHARS = 6;

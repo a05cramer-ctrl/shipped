@@ -209,7 +209,7 @@ test('IPFS (Filebase RPC): Bearer token, multipart file, CID back; the image is 
     return { ok: true, status: 200, text: async () => `${JSON.stringify({ Name: 'f', Hash: cid, Size: '6' })}\n` };
   };
   const ipfs = makeIpfs({ token: 'filebase-token-for-tests', fetchImpl });
-  const r = await ipfs.uploadCoin({ app: { id: ID, name: 'Daft App', icon: ICON }, symbol: 'DAFT', siteUrl: 'https://useshipped.fun' });
+  const r = await ipfs.uploadCoin({ app: { id: ID, name: 'Daft App', icon: ICON }, symbol: 'DAFT', siteUrl: 'https://shippedpad.fun' });
   assert.equal(calls[0].url, ICON);
   assert.equal(r.image, 'https://ipfs.io/ipfs/bafkreiimageimageimageimageimageimageimageimageimage');
   assert.equal(r.uri, 'https://ipfs.io/ipfs/bafkreimetametametametametametametametametametameta');
@@ -221,8 +221,8 @@ test('IPFS (Filebase RPC): Bearer token, multipart file, CID back; the image is 
   const meta = JSON.parse(await adds[1].init.body.get('file').text());
   assert.deepEqual(meta, {
     name: 'Daft App', symbol: 'DAFT',
-    description: "Daft App on SHIPPED. The developer claims this coin's fees: useshipped.fun",
-    image: r.image, showName: true, createdOn: 'https://useshipped.fun', website: `https://useshipped.fun/a/${ID}`, twitter: '', telegram: '',
+    description: "Daft App on SHIPPED. The developer claims this coin's fees: shippedpad.fun",
+    image: r.image, showName: true, createdOn: 'https://shippedpad.fun', website: `https://shippedpad.fun/a/${ID}`, twitter: '', telegram: '',
   });
   for (const icon of ['http://169.254.169.254/latest', 'http://is1-ssl.mzstatic.com/x.jpg', 'https://mzstatic.com.evil.example/x.jpg', null]) {
     await assert.rejects(ipfs.uploadCoin({ app: { id: ID, name: 'X', icon }, symbol: 'X', siteUrl: 'https://x.y' }), /mzstatic/, String(icon));
@@ -310,8 +310,8 @@ test('config: SITE_URL normalized, SHIPPED_MINT validated, RPC from Helius key; 
   assert.equal(c.shippedMint, null);
   assert.equal(c.rpcUrl, 'https://mainnet.helius-rpc.com/?api-key=k-123456');
   assert.equal(c.spotify, undefined, 'the App Store needs no key');
-  assert.equal(loadConfig({ env: {} }).siteUrl, 'https://useshipped.fun');
-  assert.equal(loadConfig({ env: { SITE_URL: 'http://plain.example' } }).siteUrl, 'https://useshipped.fun');
+  assert.equal(loadConfig({ env: {} }).siteUrl, 'https://shippedpad.fun');
+  assert.equal(loadConfig({ env: { SITE_URL: 'http://plain.example' } }).siteUrl, 'https://shippedpad.fun');
   assert.equal(scrub(`failed at ${c.rpcUrl} with ${SEED}`, [SEED]), 'failed at [url] with [redacted]');
 });
 

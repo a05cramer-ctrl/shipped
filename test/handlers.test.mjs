@@ -35,7 +35,7 @@ async function world() {
   const appstore = fakeAppStore({ us: new Map([[DAFT, itunesResult(DAFT)]]) });
   const web = fakeWeb();
   const ipfs = fakeIpfs();
-  const cfg = { seed: SEED, cronSecret: SECRET, databaseUrl: 'postgres://fake', filebaseToken: 'fb-token', siteUrl: 'https://useshipped.fun', shippedMint: null, jupBase: 'https://jup.invalid', budgetMs: 45_000 };
+  const cfg = { seed: SEED, cronSecret: SECRET, databaseUrl: 'postgres://fake', filebaseToken: 'fb-token', siteUrl: 'https://shippedpad.fun', shippedMint: null, jupBase: 'https://jup.invalid', budgetMs: 45_000 };
   chain.fund(keys.ops().publicKey.toBase58(), SOL / 10n);
   const f = { cfg: () => cfg, store: () => store, keys: () => keys, chain: () => chain, pump: () => pump, jup: () => jup, appstore: () => appstore, web: () => web, ipfs: () => ipfs, clock };
   return { cfg, store, clock, chain, pump, jup, appstore, web, ipfs, f };

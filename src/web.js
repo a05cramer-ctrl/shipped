@@ -18,7 +18,7 @@ import net from 'node:net';
 export const WEB_TIMEOUT_MS = 8_000;
 export const WEB_MAX_BYTES = 1024 * 1024;
 export const WEB_MAX_REDIRECTS = 3;
-const UA = 'Mozilla/5.0 (compatible; SHIPPED-claim-check/1.0; +https://useshipped.fun)';
+const UA = 'Mozilla/5.0 (compatible; SHIPPED-claim-check/1.0; +https://shippedpad.fun)';
 
 export class WebError extends Error {
   constructor(reason, detail = '') {

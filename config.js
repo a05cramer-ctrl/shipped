@@ -1,1 +1,1 @@
-window.SHIPPED_CFG={NAME:"SHIPPED",TICKER:"SHIPPED",CA:"",CHAIN:"solana",PAD:"pump.fun",X:"",BUY:"",CHART:"",API:""};
+window.SHIPPED_CFG={NAME:"SHIPPED",TICKER:"SHIPPED",CA:"GNS1HWoPbJyWWq3ozXEjxYhVppyfrj9jTeBsxud3pump",CHAIN:"solana",PAD:"pump.fun",X:"https://x.com/shippedpad",BUY:"https://pump.fun/coin/GNS1HWoPbJyWWq3ozXEjxYhVppyfrj9jTeBsxud3pump",CHART:"https://gmgn.ai/sol/token/GNS1HWoPbJyWWq3ozXEjxYhVppyfrj9jTeBsxud3pump",API:""};

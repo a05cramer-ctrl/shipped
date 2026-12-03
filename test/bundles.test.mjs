@@ -108,7 +108,7 @@ test('the Action rings every 30 minutes at :21 and :51 with the secret; .gitigno
   assert.equal(C.CRANK_CRON, '21,51 * * * *');
   assert.match(yml, /workflow_dispatch/);
   assert.match(yml, /concurrency:/);
-  assert.ok(yml.includes("SITE_URL: ${{ vars.SITE_URL || 'https://useshipped.fun' }}"));
+  assert.ok(yml.includes("SITE_URL: ${{ vars.SITE_URL || 'https://shippedpad.fun' }}"));
   assert.ok(yml.includes('CRON_SECRET: ${{ secrets.CRON_SECRET }}'));
   assert.match(yml, /curl -sS --max-time 90 -X POST -H "Authorization: Bearer \$CRON_SECRET" "\$SITE_URL\/api\/crank"/);
   assert.ok(!/prop|swapbench|agent|master|spotify|artist/i.test(yml), 'nothing of a sister project is left in it');
