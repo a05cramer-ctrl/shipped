@@ -1,0 +1,15 @@
+# SHIPPED
+
+Launch a pump.fun coin for any app on the App Store. The coin gets the app's real icon and name; its creator wallet is a vault derived for that app. 90% of the coin's creator fees are credited to the app's developer, 10% buy and burn $SHIPPED. The developer claims by putting a code in the app's App Store description or What's New, on their developer website, or in /.well-known/shipped.txt on that site. One coin per app.
+
+## API (JSON)
+- GET /api/app?url=<App Store link or id> — app name, icon, developer, rating, suggested ticker, existing coin
+- GET /api/search?q=<words or link> — up to 12 App Store apps, each with has_coin
+- POST /api/launch {url, ticker?, devBuySol, user} — unsigned-by-user pump.fun create (+ first buy) transaction, mint pre-signed
+- POST /api/launch/confirm {sig} — the launch landed: the coin goes live
+- GET /api/board?sort=mcap|new|fees — all app coins
+- GET /api/coin?mint= | ?app= — one coin with its fee ledger and payouts
+- GET /api/stats — totals
+- POST /api/claim/code {url, wallet} → the claim code and where it may go
+- POST /api/claim/check {url, wallet} → finds the code, sets the payout wallet, pays what's owed
+Fees are collected and split every 30 minutes (:21 and :51).

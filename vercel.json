@@ -1,0 +1,24 @@
+{
+  "buildCommand": "",
+  "installCommand": "",
+  "framework": null,
+  "functions": {
+    "api/app.js": { "maxDuration": 15 },
+    "api/search.js": { "maxDuration": 15 },
+    "api/launch.js": { "maxDuration": 30 },
+    "api/board.js": { "maxDuration": 10 },
+    "api/coin.js": { "maxDuration": 10 },
+    "api/stats.js": { "maxDuration": 10 },
+    "api/claim.js": { "maxDuration": 30 },
+    "api/crank.js": { "maxDuration": 60 }
+  },
+  "rewrites": [
+    { "source": "/api/launch/confirm", "destination": "/api/launch?action=confirm" },
+    { "source": "/api/claim/:action", "destination": "/api/claim?action=:action" },
+    { "source": "/a/:id", "destination": "/index.html" },
+    { "source": "/claim", "destination": "/index.html" }
+  ],
+  "headers": [
+    { "source": "/config.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}

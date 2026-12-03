@@ -1,0 +1,28 @@
+# SHIPPED: every 30 minutes (:21 and :51) the site runs the crank: settle what an earlier run
+# left, turn landed launches live, collect each app's creator fees into its vault (90% stays
+# credited to the app, 10% goes to the burn wallet), forward claimed apps' shares, and
+# let the burn wallet buy and burn $SHIPPED. Safe to run again at any time.
+# Repo settings -> Secrets and variables -> Actions:
+#   secret   CRON_SECRET   the same value as CRON_SECRET in Vercel
+#   variable SITE_URL      optional: the live site, no trailing slash (default https://useshipped.fun)
+# Until the secret is set the job does nothing and passes.
+name: crank
+on:
+  schedule:
+    - cron: "21,51 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: crank
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      SITE_URL: ${{ vars.SITE_URL || 'https://useshipped.fun' }}
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+    steps:
+      - name: Collect, split, pay, burn
+        run: |
+          if [ -z "$SITE_URL" ] || [ -z "$CRON_SECRET" ]; then echo "SITE_URL or CRON_SECRET is not set yet"; exit 0; fi
+          curl -sS --max-time 90 -X POST -H "Authorization: Bearer $CRON_SECRET" "$SITE_URL/api/crank" | head -c 6000
