@@ -292,6 +292,9 @@ test('launch input: ticker 2-10, dev buy 0-5 SOL, user wallet, app link', () => 
   assert.equal(defaultTicker('ChatGPT'), 'CHATGPT');
   assert.equal(defaultTicker('Pokémon GO'), 'POKEMONGO');
   assert.equal(defaultTicker('X'), null);
+  assert.equal(defaultTicker('Duolingo: Learn Languages'), 'DUOLINGO');
+  assert.equal(defaultTicker('CapCut: Video & Photo Editor'), 'CAPCUT');
+  assert.equal(defaultTicker('Spotify: Music and Podcasts'), 'SPOTIFY');
   assert.equal(defaultTicker('微信'), null);
   assert.equal(defaultTicker('1Password 8'), '1PASSWORD8');
   assert.equal(coinName('  A  very   long app name that goes past thirty-two  '), 'A very long app name that goes p');

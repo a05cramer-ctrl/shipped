@@ -37,12 +37,17 @@ export function normalizeTicker(v) {
  * cut to 10. "Google Maps - Transit & Food" -> "GOOGLEMAPS". null when fewer than 2 are left.
  */
 export function defaultTicker(name) {
-  const t = String(name || '')
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^A-Za-z0-9]/g, '')
-    .toUpperCase()
-    .slice(0, TICKER_MAX);
+  const clean = (x) => x.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  // The brand is what comes before the store subtitle: "Duolingo: Learn Languages" -> "DUOLINGO".
+  const brand = String(name || '').split(/\s*[:|]\s*|\s+[-\u2013\u2014]\s+/)[0];
+  let t = '';
+  for (const w of brand.split(/\s+/)) {
+    const c = clean(w);
+    if (!c) continue;
+    if (t && (t + c).length > TICKER_MAX) break;
+    t = (t + c).slice(0, TICKER_MAX);
+  }
+  if (t.length < TICKER_MIN) t = clean(String(name || '')).slice(0, TICKER_MAX);
   return t.length >= TICKER_MIN ? t : null;
 }
 
